@@ -1,0 +1,21 @@
+{
+  "name": "inventory-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "migrate": "node src/db.js migrate",
+    "seed": "node src/db.js seed",
+    "postinstall": "node src/db.js migrate"
+  },
+  "dependencies": {
+    "csv-stringify": "6.4.6",
+    "express": "4.19.2",
+    "multer": "1.4.5-lts.1",
+    "sqlite3": "5.1.7",
+    "cors": "2.8.5"
+  }
+}
