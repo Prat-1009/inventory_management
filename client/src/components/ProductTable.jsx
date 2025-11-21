@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
 
 function StatusBadge({status}){
-  const color = status?.toLowerCase().includes('out') ? '#ef4444' : '#22c55e'
-  return <span style={{background: color, color:'#fff', padding:'2px 8px', borderRadius:12, fontSize:12}}>{status}</span>
+  const isOut = status?.toLowerCase().includes('out')
+  return <span className={`badge ${isOut ? 'badge-danger' : 'badge-success'}`}>{status}</span>
 }
 
-export default function ProductTable({ data, onEditSave, onSelect }){
+export default function ProductTable({ data, onEditSave, onDelete, onSelect }){
   const [editId, setEditId] = useState(null)
   const [form, setForm] = useState({})
 
@@ -40,13 +40,13 @@ export default function ProductTable({ data, onEditSave, onSelect }){
             <td onClick={e=>e.stopPropagation()}>
               {editId===row.id ? (
                 <>
-                  <button onClick={save}>Save</button>
-                  <button onClick={cancel}>Cancel</button>
+                  <button className="btn btn-primary" onClick={save}>Save</button>
+                  <button className="btn btn-outline" onClick={cancel}>Cancel</button>
                 </>
               ) : (
                 <>
-                  <button onClick={()=>startEdit(row)}>Edit</button>
-                  <button onClick={()=>alert('Delete not implemented')}>Delete</button>
+                  <button className="btn btn-light" onClick={()=>startEdit(row)}>Edit</button>
+                  <button className="btn btn-danger" onClick={()=>onDelete?.(row)}>Delete</button>
                 </>
               )}
             </td>

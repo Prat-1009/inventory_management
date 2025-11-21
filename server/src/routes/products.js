@@ -140,4 +140,19 @@ router.get('/export', (req,res)=>{
   });
 });
 
+router.delete('/:id', (req,res)=>{
+  const id = Number(req.params.id);
+  db.get('SELECT id FROM products WHERE id=?', [id], (err, row)=>{
+    if (err) return res.status(500).json({ error: err.message });
+    if (!row) return res.status(404).json({ error: 'Not found' });
+    db.run('DELETE FROM inventory_logs WHERE productId=?', [id], (e1)=>{
+      if (e1) return res.status(500).json({ error: e1.message });
+      db.run('DELETE FROM products WHERE id=?', [id], function(e2){
+        if (e2) return res.status(500).json({ error: e2.message });
+        return res.json({ deleted: true, id });
+      });
+    });
+  });
+});
+
 export default router;

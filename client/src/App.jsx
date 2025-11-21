@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { fetchProducts, searchProducts, exportCSV, importCSV, updateProduct, fetchHistory } from './api'
+import { fetchProducts, searchProducts, exportCSV, importCSV, updateProduct, fetchHistory, deleteProduct } from './api'
 import ProductTable from './components/ProductTable'
 import HistorySidebar from './components/HistorySidebar'
 
@@ -42,6 +42,20 @@ export default function App(){
     setProducts(prev => prev.map(p=> p.id===row.id ? updated : p))
   }
 
+  async function onDeleteRow(row){
+    const ok = confirm(`Delete product "${row.name}"? This cannot be undone.`)
+    if (!ok) return
+    const prev = products
+    setProducts(p=> p.filter(x=>x.id!==row.id))
+    try{
+      await deleteProduct(row.id)
+      if (selected?.id === row.id) setSelected(null)
+    }catch(e){
+      alert('Delete failed: ' + e.message)
+      setProducts(prev)
+    }
+  }
+
   return (
     <div className="container">
       <header className="header">
@@ -50,18 +64,18 @@ export default function App(){
           <select value={category} onChange={e=>setCategory(e.target.value)}>
             {categories.map(c=> <option key={c} value={c}>{c||'All Categories'}</option>)}
           </select>
-          <button onClick={()=>alert('Add New Product form not implemented')}>Add New Product</button>
+          <button className="btn btn-primary" onClick={()=>alert('Add New Product form not implemented')}>Add New Product</button>
         </div>
         <div className="right">
           <input id="import" type="file" accept=".csv" style={{display:'none'}} onChange={handleImport} />
-          <button onClick={()=>document.getElementById('import').click()}>Import CSV</button>
-          <button onClick={handleExport}>Export CSV</button>
+          <button className="btn btn-secondary" onClick={()=>document.getElementById('import').click()}>Import CSV</button>
+          <button className="btn btn-outline" onClick={handleExport}>Export CSV</button>
         </div>
       </header>
 
       <main>
         {loading ? <p>Loading...</p> : (
-          <ProductTable data={products} onEditSave={onSaveRow} onSelect={setSelected} />
+          <ProductTable data={products} onEditSave={onSaveRow} onDelete={onDeleteRow} onSelect={setSelected} />
         )}
       </main>
 

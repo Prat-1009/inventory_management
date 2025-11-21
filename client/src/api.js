@@ -18,6 +18,10 @@ export async function updateProduct(id, payload){
   return json(await fetch(`${BASE}/api/products/${id}`, { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) }))
 }
 
+export async function deleteProduct(id){
+  return json(await fetch(`${BASE}/api/products/${id}`, { method:'DELETE' }))
+}
+
 export async function exportCSV(){
   const res = await fetch(`${BASE}/api/products/export`)
   const blob = await res.blob()
